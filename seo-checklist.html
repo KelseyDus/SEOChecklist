@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO + AEO Monthly Checklist — Oswald Marketing</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f5f0e8;
+    color: #1a1410;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  #header {
+    background: #1a1410;
+    padding: 28px 36px 24px;
+  }
+  #header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9a8a72;
+    margin-bottom: 4px;
+  }
+  #header .eyebrow span { color: #3a3028; margin: 0 6px; }
+  #header h1 {
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 400;
+    color: #f0ebe0;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .header-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .header-controls input[type="text"],
+  .header-controls input[type="month"] {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    padding: 7px 12px;
+    color: #f0ebe0;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    outline: none;
+    color-scheme: dark;
+  }
+  .header-controls input[type="text"] { width: 170px; }
+  #toggleToolsBtn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 4px;
+    padding: 7px 14px;
+    color: #9a8a72;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #toggleToolsBtn.active {
+    background: rgba(255,255,255,0.1);
+    color: #f0ebe0;
+  }
+
+  /* TIER TABS */
+  #tierTabs {
+    background: #231f1a;
+    padding: 0 36px;
+    display: flex;
+    overflow-x: auto;
+    border-bottom: none;
+  }
+  .tier-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #6b5e4e;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .tier-tab .tier-price {
+    display: block;
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 1px;
+    color: #4a3f33;
+  }
+  .tier-tab.active { color: #f0ebe0; }
+
+  /* LEGEND */
+  #legend {
+    background: #1e1b17;
+    border-top: 1px solid #2e2820;
+    padding: 8px 36px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-badge {
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    font-family: monospace;
+  }
+  .legend-label { font-size: 10px; color: #6b5e4e; }
+
+  /* BODY */
+  #body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  /* META ROW */
+  #metaRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  #clientLabel {
+    font-size: 12px;
+    color: #8a7a68;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    display: none;
+  }
+  #tierDesc {
+    font-size: 14px;
+    color: #5a4e42;
+    font-style: italic;
+    max-width: 440px;
+  }
+  #progressWrap { text-align: right; min-width: 120px; }
+  #progressPct { font-size: 28px; font-weight: 400; line-height: 1; }
+  #progressCount { font-size: 11px; color: #8a7a68; margin-top: 2px; }
+  #progressBar {
+    width: 120px; height: 3px;
+    background: #d8d0c4;
+    border-radius: 2px;
+    margin-top: 8px;
+    margin-left: auto;
+  }
+  #progressFill { height: 100%; border-radius: 2px; transition: width 0.3s ease; }
+
+  /* ACTION BUTTONS */
+  #actionBtns { display: flex; gap: 8px; margin-bottom: 20px; }
+  .action-btn {
+    background: transparent;
+    border-radius: 3px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  /* SECTIONS */
+  .section-card {
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #ddd6c8;
+    transition: border-color 0.3s;
+  }
+  .section-card.ai-section { border-color: #d4b896; background: #fdf8f3; }
+  .section-card.done { }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    cursor: pointer;
+    border-left: 3px solid #d0c8bc;
+    transition: background 0.2s;
+    background: #faf7f2;
+  }
+  .section-card.ai-section .section-header { border-left-color: #c87941; background: rgba(200,121,65,0.03); }
+  .section-header:hover { background: rgba(0,0,0,0.02); }
+
+  .section-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .section-title { font-size: 13px; color: #2a2018; letter-spacing: 0.02em; }
+  .badge-ai {
+    font-size: 9px; background: #c87941; color: white;
+    padding: 2px 6px; border-radius: 3px; letter-spacing: 0.07em;
+  }
+  .badge-done {
+    font-size: 10px; color: white;
+    padding: 2px 7px; border-radius: 10px; letter-spacing: 0.06em;
+  }
+  .section-meta { display: flex; align-items: center; gap: 10px; }
+  .section-count { font-size: 11px; color: #8a7a68; }
+  .chevron { color: #8a7a68; font-size: 14px; transition: transform 0.2s; display: inline-block; }
+  .chevron.collapsed { transform: rotate(-90deg); }
+
+  /* TOOLS BAR */
+  .tools-bar {
+    padding: 7px 18px 7px 24px;
+    background: #ede9e0;
+    border-bottom: 1px solid #ddd5c4;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tools-label {
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #9a8868; margin-top: 2px; white-space: nowrap;
+  }
+  .tools-text { font-size: 11.5px; color: #6a5e4e; font-style: italic; line-height: 1.6; }
+
+  /* ITEMS */
+  .items-list { padding: 4px 0 12px; }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 18px 9px 21px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .checklist-item:hover { background: rgba(0,0,0,0.02); }
+  .checklist-item.checked { }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    position: relative;
+  }
+  .check-box svg { display: block; }
+
+  .item-text-wrap { flex: 1; line-height: 1.55; }
+  .item-text {
+    font-size: 13.5px;
+    color: #2a2018;
+    transition: color 0.2s;
+  }
+  .checklist-item.checked .item-text {
+    color: #9a8a78;
+    text-decoration: line-through;
+  }
+  .tool-hint {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 10px;
+    color: #8a7060;
+    font-style: italic;
+    background: #ede8df;
+    padding: 1px 6px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  /* FOOTER */
+  #footer {
+    margin-top: 32px;
+    border-top: 1px solid #d8d0c4;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #footer .brand { font-size: 11px; color: #9a8a72; font-style: italic; letter-spacing: 0.05em; }
+  #footer .tier-info { font-size: 11px; color: #b0a090; }
+
+  @media (max-width: 600px) {
+    #header { padding: 20px 16px 18px; }
+    #tierTabs { padding: 0 16px; }
+    #legend { padding: 8px 16px; }
+    #body { padding: 20px 14px 40px; }
+    #metaRow { flex-direction: column; }
+    #progressWrap { text-align: left; }
+    #progressBar { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="eyebrow">Oswald Marketing<span>—</span>Monthly SEO Retainer</div>
+  <h1>SEO + AEO / AIO / GEO Checklist</h1>
+  <div class="header-controls">
+    <input type="text" id="clientInput" placeholder="Client name..." oninput="updateClient()">
+    <input type="month" id="monthInput" oninput="updateClient()">
+    <button id="toggleToolsBtn" class="active" onclick="toggleTools()">Hide Tools</button>
+  </div>
+</div>
+
+<!-- TIER TABS -->
+<div id="tierTabs"></div>
+
+<!-- LEGEND -->
+<div id="legend">
+  <div class="legend-item">
+    <span class="legend-badge" style="background:#c87941">AEO</span>
+    <span class="legend-label">Answer Engine Optimization</span>
+  </div>
+  <div class="legend-item">
+    <span class="legend-badge" style="background:#7a5fab">AIO</span>
+    <span class="legend-label">AI Optimization</span>
+  </div>
+  <div class="legend-item">
+    <span class="legend-badge" style="background:#3a7a6b">GEO</span>
+    <span class="legend-label">Generative Engine Optimization</span>
+  </div>
+</div>
+
+<!-- BODY -->
+<div id="body">
+  <div id="metaRow">
+    <div>
+      <div id="clientLabel"></div>
+      <div id="tierDesc"></div>
+    </div>
+    <div id="progressWrap">
+      <div id="progressPct">0%</div>
+      <div id="progressCount">0 / 0 complete</div>
+      <div id="progressBar"><div id="progressFill"></div></div>
+    </div>
+  </div>
+  <div id="actionBtns">
+    <button class="action-btn" id="checkAllBtn" onclick="checkAll()">Check All</button>
+    <button class="action-btn" id="resetBtn" onclick="resetTier()">Reset</button>
+  </div>
+  <div id="sectionsContainer"></div>
+  <div id="footer">
+    <span class="brand">Oswald Marketing · Dive Deeper</span>
+    <span class="tier-info" id="footerTierInfo"></span>
+  </div>
+</div>
+
+<script>
+const TIERS = {
+  foundation: {
+    label: "Foundation",
+    price: "$500\u2013$1,000/mo",
+    color: "#7C9885",
+    accent: "#4a6b56",
+    description: "Core monitoring + quick wins. Perfect for small local businesses.",
+    sections: [
+      {
+        title: "Rank & Visibility Tracking",
+        tools: "Google Search Console \u00b7 SE Ranking \u00b7 Semrush (Position Tracking)",
+        items: [
+          "Pull keyword rankings for top 10\u201320 target terms [SE Ranking or Semrush]",
+          "Document MoM rank movement (up/down/new) in tracking sheet",
+          "Flag any keywords dropped off page 1",
+          "Check GSC Performance tab: impressions, CTR, avg. position [GSC]",
+          "Note any new queries appearing in GSC \u2014 potential content opportunities"
+        ]
+      },
+      {
+        title: "Technical Health Check",
+        tools: "Screaming Frog (free \u2264500 URLs) \u00b7 Google Search Console \u00b7 PageSpeed Insights",
+        items: [
+          "Crawl site for new 404 errors and broken links [Screaming Frog or GSC Coverage]",
+          "Confirm XML sitemap is submitted, up to date & indexed [GSC \u2192 Sitemaps]",
+          "Check Core Web Vitals: LCP, CLS, INP \u2014 flag any regressions [PageSpeed Insights or GSC CWV]",
+          "Verify robots.txt has no critical blocking issues [browser: /robots.txt or Screaming Frog]",
+          "Confirm HTTPS is active and no mixed-content errors"
+        ]
+      },
+      {
+        title: "On-Page: Meta, Tags & Images",
+        tools: "Screaming Frog \u00b7 Yoast / RankMath (WordPress) \u00b7 TinyPNG / Squoosh",
+        items: [
+          "Audit meta titles on top 5 pages: 50\u201360 chars, keyword-first, no duplicates [Screaming Frog]",
+          "Audit meta descriptions on top 5 pages: 150\u2013160 chars, CTA-driven, unique [Screaming Frog]",
+          "Check for missing or duplicate title tags \u2014 flag for fix [Screaming Frog export]",
+          "Review alt text on key images: descriptive, keyword-relevant, not stuffed [Screaming Frog \u2192 Images tab]",
+          "Flag any images missing alt text entirely [Screaming Frog \u2192 Images \u2192 Missing Alt]",
+          "Check image file sizes: compress anything over 200KB [TinyPNG or Squoosh]",
+          "Confirm images are served in next-gen format (WebP) where possible",
+          "Review H1 tags: one per page, includes primary keyword [Screaming Frog]"
+        ]
+      },
+      {
+        title: "Google Business Profile",
+        tools: "Google Business Profile Dashboard \u00b7 Google Maps",
+        items: [
+          "Confirm NAP (Name, Address, Phone) is accurate and matches site",
+          "Post 1\u20132 GBP updates or offers with keyword-rich copy [GBP Dashboard]",
+          "Respond to all new reviews \u2014 positive and negative [GBP Dashboard]",
+          "Check for new Q&A entries to answer [Google Maps listing]",
+          "Confirm business category, hours, and service areas are current"
+        ]
+      },
+      {
+        title: "Content Maintenance",
+        tools: "Google Docs \u00b7 WordPress/CMS \u00b7 GSC",
+        items: [
+          "Update at least 1 existing page with fresh information or stats",
+          "Fix any flagged thin or duplicate content pages",
+          "Confirm homepage has a unique, optimized meta title and description",
+          "Add or update 1 internal link from a high-traffic page to a target page"
+        ]
+      },
+      {
+        title: "AEO / AI Visibility \u2014 Entry Level",
+        tools: "ChatGPT \u00b7 Perplexity \u00b7 Google (PAA) \u00b7 AlsoAsked.com",
+        items: [
+          "Search top 3 client keywords in ChatGPT and Perplexity \u2014 is the client mentioned? [log monthly]",
+          "Confirm FAQ content exists on site covering common 'People Also Ask' questions [Google PAA]",
+          "Check that About, Services, and Contact pages have clear, entity-rich copy",
+          "Ensure business name, location, and category appear together on key pages (entity clarity for AI matching)"
+        ]
+      },
+      {
+        title: "Reporting",
+        tools: "GA4 \u00b7 Google Search Console \u00b7 Looker Studio",
+        items: [
+          "Deliver 1-page summary: rankings, organic traffic, GSC highlights [GA4 + GSC]",
+          "Note wins and red flags for client awareness",
+          "Screenshot any notable SERP features won (PAA, local pack, etc.)"
+        ]
+      }
+    ]
+  },
+  growth: {
+    label: "Growth",
+    price: "$1,500\u2013$2,500/mo",
+    color: "#4A7B9D",
+    accent: "#2d5c7e",
+    description: "Everything in Foundation + active content, full on-page optimization, and link building.",
+    sections: [
+      {
+        title: "All Foundation Tasks",
+        tools: "See Foundation tier for tool references",
+        items: ["Complete all Foundation tier checklist items (all sections)"]
+      },
+      {
+        title: "On-Page Optimization \u2014 Full Audit",
+        tools: "Screaming Frog \u00b7 Ahrefs \u00b7 Semrush \u00b7 Surfer SEO \u00b7 Yoast / RankMath \u00b7 Squoosh \u00b7 ShortPixel",
+        items: [
+          "Full meta title audit: rewrite any that are duplicate, truncated, or missing keyword [Screaming Frog export]",
+          "Full meta description audit: rewrite any missing, duplicate, or over 160 chars [Screaming Frog]",
+          "A/B test 2\u20133 meta descriptions on high-impression / low-CTR pages [GSC \u2192 Queries sorted by impressions]",
+          "Audit alt text across all images \u2014 rewrite generic tags like IMG_001 or blank [Screaming Frog \u2192 Images]",
+          "Compress and resize all images over 150KB; convert to WebP where possible [Squoosh / ShortPixel]",
+          "Add descriptive file names to new images before upload (e.g., evansville-roofing-contractor.webp)",
+          "Audit H1/H2 structure on all target pages \u2014 keyword hierarchy should be logical",
+          "Add or optimize 1\u20132 internal links per new piece of content published",
+          "Review and update schema markup: LocalBusiness, FAQPage, Service, Article [Google Rich Results Test]"
+        ]
+      },
+      {
+        title: "Content Creation",
+        tools: "Semrush / Ahrefs (KW research) \u00b7 Surfer SEO (brief) \u00b7 Google Docs \u00b7 WordPress/CMS",
+        items: [
+          "Publish 2\u20134 optimized blog posts or service pages (keyword in title, H1, meta, first 100 words)",
+          "Conduct keyword research for next month's content calendar [Semrush Keyword Magic or Ahrefs KW Explorer]",
+          "Optimize 2\u20133 existing pages based on GSC opportunity queries (impressions >50, CTR <3%)",
+          "Add or update FAQ section on key service pages targeting PAA questions from Google",
+          "Each new page must have: unique meta title, unique meta description, 1+ optimized image with alt text"
+        ]
+      },
+      {
+        title: "AEO / AIO / GEO Tactics",
+        tools: "ChatGPT \u00b7 Claude \u00b7 Perplexity \u00b7 Google SGE \u00b7 AlsoAsked.com \u00b7 AnswerThePublic \u00b7 Google Rich Results Test",
+        items: [
+          "Search 5 primary keywords in ChatGPT, Claude, and Perplexity \u2014 document whether client appears [monthly log]",
+          "Identify 3\u20135 'People Also Ask' questions from Google and build FAQ content targeting them [AlsoAsked.com]",
+          "Add FAQ schema markup to pages answering question-based queries [Google Rich Results Test]",
+          "Write at least 1 piece in direct-answer format: question as H1, answer in first 40\u201360 words (AEO structure)",
+          "Add structured data for author, datePublished, and organization on all blog posts (E-E-A-T signals)",
+          "Confirm client has a detailed About page: founder/team info, history, location, credentials",
+          "GEO: Ensure service pages include city/region name, local landmarks, and hyper-local signals in copy",
+          "GEO: Confirm NAP is consistent across site, GBP, and citations \u2014 discrepancies hurt AI entity matching"
+        ]
+      },
+      {
+        title: "Link Building",
+        tools: "Ahrefs \u00b7 Semrush Backlink Gap \u00b7 Hunter.io \u00b7 Whitespark",
+        items: [
+          "Identify 5\u201310 link prospects: directories, partners, press [Ahrefs Link Intersect]",
+          "Submit or update 3\u20135 relevant local or niche citations [Whitespark Citation Finder]",
+          "Monitor new backlinks acquired this month [Ahrefs \u2192 New Backlinks]",
+          "Flag and document any toxic new links for potential disavow [Ahrefs \u2192 Toxic Score]"
+        ]
+      },
+      {
+        title: "Local SEO",
+        tools: "BrightLocal \u00b7 Whitespark \u00b7 Google Maps \u00b7 GBP Dashboard",
+        items: [
+          "Audit top 3 local competitors for content and citation gaps [BrightLocal or Whitespark]",
+          "Build or update 3+ local citations (Yelp, YP, BBB, niche directories)",
+          "Confirm LocalBusiness schema is live with correct NAP, geo-coordinates, and hours",
+          "Verify GBP service menu matches site service pages"
+        ]
+      },
+      {
+        title: "UX & Conversion Signals",
+        tools: "GA4 \u00b7 Hotjar (optional) \u00b7 PageSpeed Insights",
+        items: [
+          "Review top 5 landing pages for bounce rate and engagement rate [GA4 \u2192 Pages & Screens]",
+          "Flag UX friction points: CTA placement, page speed, mobile layout",
+          "Check internal link structure to key conversion pages [Screaming Frog \u2192 Inlinks]"
+        ]
+      },
+      {
+        title: "Reporting",
+        tools: "Looker Studio \u00b7 GA4 \u00b7 GSC \u00b7 Ahrefs / Semrush",
+        items: [
+          "Full monthly report: organic traffic, rankings, backlinks, conversions [GA4 + GSC + Ahrefs]",
+          "30-minute review call or async Loom walkthrough",
+          "Document AI/LLM brand mentions found during AEO spot-checks",
+          "Next 30-day priority list with tasks and rationale"
+        ]
+      }
+    ]
+  },
+  authority: {
+    label: "Authority",
+    price: "$3,000\u2013$5,000+/mo",
+    color: "#8B5E3C",
+    accent: "#6b3f1f",
+    description: "Full-service SEO + AEO/AIO/GEO. Competitive markets, multi-location, or brands chasing top 3 in search and AI.",
+    sections: [
+      {
+        title: "All Foundation + Growth Tasks",
+        tools: "See Foundation and Growth tiers for tool references",
+        items: ["Complete all Foundation and Growth tier checklist items"]
+      },
+      {
+        title: "On-Page & Technical \u2014 Advanced",
+        tools: "Screaming Frog \u00b7 Ahrefs \u00b7 Semrush \u00b7 Chrome DevTools \u00b7 GSC \u00b7 PageSpeed Insights \u00b7 ShortPixel / Imagify",
+        items: [
+          "Full technical crawl \u2014 log all critical errors, warnings, and notices [Screaming Frog]",
+          "Meta title audit site-wide: prioritize by traffic volume, rewrite low performers [Screaming Frog \u2192 GSC data layer]",
+          "Rewrite low-CTR title tags and meta descriptions (impressions >200, CTR <2%) [GSC Performance]",
+          "Audit all image alt text site-wide: accuracy, no keyword stuffing, no blanks [Screaming Frog \u2192 Images export]",
+          "Compress all images >100KB; enforce WebP standard for all new uploads [ShortPixel / Imagify plugin]",
+          "Implement lazy loading on all below-fold images if not already present",
+          "Monitor Core Web Vitals by page group \u2014 flag and escalate regressions immediately [GSC CWV + PageSpeed]",
+          "JavaScript rendering audit on key pages [Screaming Frog + Chrome DevTools \u2192 Rendering]",
+          "Crawl budget review for large or frequently updated sites [GSC \u2192 Crawl Stats]",
+          "Review hreflang tags on multi-location or multi-language sites"
+        ]
+      },
+      {
+        title: "Advanced Content Strategy",
+        tools: "Ahrefs \u00b7 Semrush \u00b7 Surfer SEO \u00b7 Clearscope \u00b7 AlsoAsked.com \u00b7 Google Docs",
+        items: [
+          "Publish 4\u20138 pieces: blogs, pillar pages, case studies, or landing pages",
+          "Build or maintain 1 content cluster (hub + spokes) per quarter [Ahrefs Content Gap]",
+          "Conduct full topical authority gap analysis quarterly [Semrush Topic Research or Ahrefs]",
+          "Use NLP/semantic optimization on pillar pages [Surfer SEO or Clearscope]",
+          "Target featured snippets: paragraph, list, and table formats on high-impression queries [GSC Position 2\u20135]",
+          "Optimize for People Also Ask \u2014 build dedicated FAQ sections or pages [AlsoAsked.com]",
+          "Every new page must have: optimized title tag, unique meta description, alt-tagged images, schema markup"
+        ]
+      },
+      {
+        title: "AEO / AIO / GEO \u2014 Full Program",
+        tools: "ChatGPT \u00b7 Claude \u00b7 Perplexity \u00b7 Gemini \u00b7 Google SGE \u00b7 AlsoAsked \u00b7 Schema.org \u00b7 Google Rich Results Test \u00b7 Wikidata",
+        items: [
+          "Monthly AI mention audit: search 10\u201315 brand + category queries in ChatGPT, Claude, Perplexity, Gemini [maintain tracking doc]",
+          "Identify which AI answers cite competitors \u2014 reverse-engineer source type, schema, and authority signals",
+          "Build 'Definitive Guide' or 'Best Answer' content that AI engines tend to cite as sources",
+          "Write content in inverted pyramid format: answer first, context second, detail third (AI-optimized structure)",
+          "Implement Speakable schema on FAQ pages and key service pages [Google Rich Results Test]",
+          "Add HowTo schema to all step-based content [Schema.org \u2192 HowTo]",
+          "Implement Article schema on all blog posts: author, datePublished, dateModified [Yoast / RankMath or JSON-LD]",
+          "Add Review / AggregateRating schema where applicable [Google Rich Results Test]",
+          "GEO: Structure content for geographic AI responses \u2014 include city, region, and hyper-local landmarks in copy",
+          "GEO: Build or update individual location pages with unique content (not templated), local schema, local backlinks",
+          "GEO: Confirm NAP consistency across GSC, GBP, all citations, and schema \u2014 discrepancies break AI entity matching",
+          "AIO: Submit or verify brand presence on knowledge-graph-eligible sources [Wikipedia, Wikidata, Crunchbase, LinkedIn Company]",
+          "AIO: Build brand entity signals \u2014 consistent logo, founder mention, founding date, service description across the web",
+          "AIO: Audit E-E-A-T signals: author bios with credentials, external citations of brand content, on-site trust signals",
+          "Monitor Google SGE results for key queries \u2014 document when and how client appears [manual monthly check]"
+        ]
+      },
+      {
+        title: "Authority Link Building",
+        tools: "Ahrefs \u00b7 Semrush \u00b7 Hunter.io \u00b7 HARO / Connectively \u00b7 Pitchbox",
+        items: [
+          "Active outreach campaign: 20\u201330 prospects/month [Pitchbox or Ahrefs Link Intersect]",
+          "Guest post placement on 1\u20132 relevant industry publications",
+          "Digital PR pitch or newsjack opportunity if applicable [HARO / Connectively]",
+          "Competitor backlink gap analysis monthly [Ahrefs Link Intersect]",
+          "Disavow file review if toxic links acquired [GSC Disavow Tool]"
+        ]
+      },
+      {
+        title: "Competitive Intelligence",
+        tools: "Ahrefs \u00b7 Semrush \u00b7 SpyFu \u00b7 SimilarWeb",
+        items: [
+          "Monthly competitor rank tracking for 3\u20135 competitors [Semrush or Ahrefs]",
+          "Monitor competitor content output and link acquisition [Ahrefs \u2192 New Content]",
+          "Identify new SERP features to target: Maps pack, PAA, Shopping, SGE snippets",
+          "Flag any competitor pages outranking client \u2014 brief response strategy"
+        ]
+      },
+      {
+        title: "Analytics & Attribution",
+        tools: "GA4 \u00b7 GSC \u00b7 Looker Studio \u00b7 Hotjar \u00b7 CallRail (if applicable)",
+        items: [
+          "Verify GA4 conversion events are firing accurately [GA4 \u2192 Debug View or Tag Assistant]",
+          "Build and maintain Looker Studio SEO dashboard: organic traffic, rankings, conversions, backlinks",
+          "Track SEO-attributed leads and revenue where possible [GA4 \u2192 Attribution \u2192 Source/Medium]",
+          "Review call and form conversion data tied to organic sessions [CallRail or GA4 goals]"
+        ]
+      },
+      {
+        title: "Reporting",
+        tools: "Looker Studio \u00b7 GA4 \u00b7 GSC \u00b7 Ahrefs / Semrush \u00b7 Loom",
+        items: [
+          "Comprehensive monthly report: YoY and MoM organic traffic, rankings, backlinks, conversions",
+          "Include AI/LLM brand mention tracking section with documented findings",
+          "60-minute live strategy call with client",
+          "Quarterly SEO + AEO/GEO roadmap update",
+          "Executive summary formatted for leadership or stakeholder sharing"
+        ]
+      }
+    ]
+  }
+};
+
+// --- STATE ---
+let activeTier = 'foundation';
+let checked = {};
+let collapsed = {};
+let showTools = true;
+
+// --- INIT ---
+function init() {
+  const now = new Date();
+  document.getElementById('monthInput').value =
+    now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  buildTabs();
+  renderTier();
+}
+
+// --- TABS ---
+function buildTabs() {
+  const container = document.getElementById('tierTabs');
+  container.innerHTML = '';
+  Object.entries(TIERS).forEach(([key, t]) => {
+    const btn = document.createElement('button');
+    btn.className = 'tier-tab' + (key === activeTier ? ' active' : '');
+    btn.innerHTML = `${t.label}<span class="tier-price">${t.price}</span>`;
+    btn.style.borderBottomColor = key === activeTier ? t.color : 'transparent';
+    btn.style.color = key === activeTier ? '#f0ebe0' : '#6b5e4e';
+    btn.onclick = () => { activeTier = key; buildTabs(); renderTier(); };
+    container.appendChild(btn);
+  });
+}
+
+// --- RENDER TIER ---
+function renderTier() {
+  const t = TIERS[activeTier];
+
+  // desc
+  document.getElementById('tierDesc').textContent = t.description;
+  document.getElementById('footerTierInfo').textContent = t.label + ' Tier \u00b7 ' + t.price;
+
+  // action buttons
+  document.getElementById('checkAllBtn').style.borderColor = t.color;
+  document.getElementById('checkAllBtn').style.color = t.color;
+  document.getElementById('resetBtn').style.borderColor = t.color;
+  document.getElementById('resetBtn').style.color = t.color;
+
+  updateClient();
+  renderSections();
+  updateProgress();
+}
+
+function updateClient() {
+  const name = document.getElementById('clientInput').value.trim();
+  const month = document.getElementById('monthInput').value;
+  const label = document.getElementById('clientLabel');
+  if (name || month) {
+    let parts = [];
+    if (name) parts.push(name);
+    if (month) {
+      const d = new Date(month + '-02');
+      parts.push(d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+    }
+    label.textContent = parts.join(' \u00b7 ');
+    label.style.display = 'block';
+  } else {
+    label.style.display = 'none';
+  }
+}
+
+function renderSections() {
+  const t = TIERS[activeTier];
+  const container = document.getElementById('sectionsContainer');
+  container.innerHTML = '';
+
+  t.sections.forEach((section, si) => {
+    const sKey = activeTier + '-' + si;
+    const isAI = section.title.includes('AEO') || section.title.includes('AIO') || section.title.includes('GEO');
+    const checkedInSection = section.items.filter((_, ii) => checked[activeTier + '-' + si + '-' + ii]).length;
+    const allDone = checkedInSection === section.items.length;
+    const isCollapsed = !!collapsed[sKey];
+
+    const card = document.createElement('div');
+    card.className = 'section-card' + (isAI ? ' ai-section' : '') + (allDone ? ' done' : '');
+    card.id = 'section-card-' + sKey;
+    if (allDone) card.style.borderColor = t.color + '70';
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    if (allDone) {
+      header.style.borderLeftColor = t.color;
+      header.style.background = t.color + '0a';
+    }
+    header.innerHTML = `
+      <div class="section-title-row">
+        <span class="section-title" style="color:${allDone ? t.accent : '#2a2018'}">${section.title}</span>
+        ${isAI && !allDone ? '<span class="badge-ai">AI</span>' : ''}
+        ${allDone ? `<span class="badge-done" style="background:${t.color}">DONE</span>` : ''}
+      </div>
+      <div class="section-meta">
+        <span class="section-count">${checkedInSection}/${section.items.length}</span>
+        <span class="chevron ${isCollapsed ? 'collapsed' : ''}">&#9662;</span>
+      </div>`;
+    header.onclick = () => toggleSection(sKey);
+    card.appendChild(header);
+
+    // Tools bar
+    if (!isCollapsed && showTools && section.tools) {
+      const tb = document.createElement('div');
+      tb.className = 'tools-bar';
+      tb.innerHTML = `<span class="tools-label">Tools</span><span class="tools-text">${section.tools}</span>`;
+      card.appendChild(tb);
+    }
+
+    // Items
+    if (!isCollapsed) {
+      const list = document.createElement('div');
+      list.className = 'items-list';
+      section.items.forEach((item, ii) => {
+        const iKey = activeTier + '-' + si + '-' + ii;
+        const isChecked = !!checked[iKey];
+        const bracketMatch = item.match(/\[([^\]]+)\]$/);
+        const displayText = bracketMatch ? item.replace(/\s*\[[^\]]+\]$/, '') : item;
+        const toolHint = bracketMatch ? bracketMatch[1] : null;
+
+        const row = document.createElement('div');
+        row.className = 'checklist-item' + (isChecked ? ' checked' : '');
+        row.innerHTML = `
+          <div class="check-box" style="color:${t.color}">${checkboxSVG(isChecked, t.color)}</div>
+          <div class="item-text-wrap">
+            <span class="item-text">${displayText}</span>
+            ${toolHint && showTools ? `<span class="tool-hint">${toolHint}</span>` : ''}
+          </div>`;
+        row.onclick = () => toggleItem(iKey);
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+function checkboxSVG(checked, color) {
+  if (checked) {
+    return `<svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect x="1" y="1" width="16" height="16" rx="3" fill="${color}" stroke="${color}" stroke-width="1.5"/>
+      <path d="M4.5 9L7.5 12L13.5 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  return `<svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <rect x="1" y="1" width="16" height="16" rx="3" fill="transparent" stroke="${color}" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function toggleItem(key) {
+  checked[key] = !checked[key];
+  renderSections();
+  updateProgress();
+}
+
+function toggleSection(key) {
+  collapsed[key] = !collapsed[key];
+  renderSections();
+}
+
+function toggleTools() {
+  showTools = !showTools;
+  const btn = document.getElementById('toggleToolsBtn');
+  btn.textContent = showTools ? 'Hide Tools' : 'Show Tools';
+  btn.classList.toggle('active', showTools);
+  renderSections();
+}
+
+function getAllKeys() {
+  const t = TIERS[activeTier];
+  return t.sections.flatMap((s, si) => s.items.map((_, ii) => activeTier + '-' + si + '-' + ii));
+}
+
+function checkAll() {
+  getAllKeys().forEach(k => checked[k] = true);
+  renderSections();
+  updateProgress();
+}
+
+function resetTier() {
+  getAllKeys().forEach(k => checked[k] = false);
+  renderSections();
+  updateProgress();
+}
+
+function updateProgress() {
+  const t = TIERS[activeTier];
+  const all = getAllKeys();
+  const done = all.filter(k => checked[k]).length;
+  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressPct').style.color = t.color;
+  document.getElementById('progressCount').textContent = done + ' / ' + all.length + ' complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressFill').style.background = t.color;
+}
+
+init();
+</script>
+</body>
+</html>
